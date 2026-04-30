@@ -1,0 +1,10 @@
+{
+  "name": "document-intelligence-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Frontend for the rule-based document processing demo.",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  }
+}

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document Intelligence Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    window.DOC_API_BASE_URL = "http://127.0.0.1:8002";
+  </script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Document Processing Frontend</p>
+        <h1>Document Intelligence Lab</h1>
+        <p class="hero-text">
+          A frontend for the rule-based document pipeline. Paste text, upload
+          a `.txt` or `.json` file, and inspect the simulated AI workflow stage by stage.
+        </p>
+      </div>
+      <aside class="hero-panel">
+        <p class="hero-panel-label">Pipeline</p>
+        <ol class="pipeline-list">
+          <li>Input Handler</li>
+          <li>Parser</li>
+          <li>Analyzer</li>
+          <li>Decision Engine</li>
+          <li>Response Generator</li>
+        </ol>
+      </aside>
+    </header>
+
+    <main class="workspace">
+      <section class="control-panel card">
+        <div class="section-heading">
+          <p class="section-kicker">Input</p>
+          <h2>Choose a document source</h2>
+        </div>
+
+        <div class="mode-toggle" role="tablist" aria-label="Input mode">
+          <button class="mode-button is-active" type="button" data-mode="text">Paste Text</button>
+          <button class="mode-button" type="button" data-mode="file">Upload File</button>
+        </div>
+
+        <div class="input-stack" id="textMode">
+          <label class="field-label" for="documentText">Document text</label>
+          <textarea id="documentText" rows="12" placeholder="Paste an invoice, support request, meeting note, or any other document here."></textarea>
+        </div>
+
+        <div class="input-stack hidden" id="fileMode">
+          <label class="field-label" for="documentFile">Upload `.txt` or `.json`</label>
+          <input id="documentFile" type="file" accept=".txt,.json,application/json,text/plain">
+          <p class="field-hint">JSON files can include keys such as `title`, `body`, and `notes`.</p>
+          <pre class="file-preview" id="filePreview">No file selected yet.</pre>
+        </div>
+
+        <div class="config-row">
+          <label class="select-field">
+            <span>Analyzer strategy</span>
+            <select id="analyzerStrategy">
+              <option value="keyword_entity">Keyword Entity</option>
+              <option value="heuristic_summary">Heuristic Summary</option>
+            </select>
+          </label>
+          <label class="select-field">
+            <span>Keyword search</span>
+            <input id="searchKeyword" type="text" placeholder="Enter a word or phrase to search inside the document">
+          </label>
+        </div>
+
+        <div class="button-row">
+          <button class="primary-button" id="processButton" type="button">Process Document</button>
+          <button class="secondary-button" id="sampleButton" type="button">Load Sample</button>
+          <button class="ghost-button" id="clearButton" type="button">Clear</button>
+        </div>
+
+        <p class="status-message" id="statusMessage">Ready for analysis.</p>
+      </section>
+
+      <section class="results-grid">
+        <article class="result-card card accent-card">
+          <div class="section-heading">
+            <p class="section-kicker">Decision</p>
+            <h2>Intent classification</h2>
+          </div>
+          <div class="decision-strip">
+            <span class="intent-badge" id="intentBadge">Awaiting input</span>
+            <span class="confidence" id="confidenceLabel">Confidence: --</span>
+            <span class="vector-store-badge" id="vectorStoreBadge">Vector store: local</span>
+          </div>
+          <p class="rationale" id="rationaleText">The decision engine rationale will appear here.</p>
+          <p class="response-text" id="responseText">The generated response will appear here.</p>
+          <div class="summary-block">
+            <h3>OpenAI summary</h3>
+            <p class="summary-text" id="summaryText">The OpenAI summary will appear here.</p>
+          </div>
+        </article>
+
+        <article class="result-card card">
+          <div class="section-heading">
+            <p class="section-kicker">Extraction</p>
+            <h2>Entities and signals</h2>
+          </div>
+          <div class="entity-grid" id="entityGrid"></div>
+          <div class="signal-block">
+            <h3>Signals</h3>
+            <ul id="signalList"></ul>
+          </div>
+        </article>
+
+        <article class="result-card card">
+          <div class="section-heading">
+            <p class="section-kicker">Parsing</p>
+            <h2>Structured document view</h2>
+          </div>
+          <pre class="parsed-output" id="parsedOutput">No parsed document yet.</pre>
+        </article>
+
+        <article class="result-card card">
+          <div class="section-heading">
+            <p class="section-kicker">Retrieval</p>
+            <h2>Pinecone semantic matches</h2>
+          </div>
+          <ul class="semantic-list" id="semanticList">
+            <li>No semantic matches returned yet.</li>
+          </ul>
+        </article>
+
+        <article class="result-card card">
+          <div class="section-heading">
+            <p class="section-kicker">Search</p>
+            <h2>Keyword matches</h2>
+          </div>
+          <ul class="keyword-list" id="keywordList">
+            <li>No keyword search has been run yet.</li>
+          </ul>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

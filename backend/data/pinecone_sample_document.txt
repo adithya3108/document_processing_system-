@@ -1,0 +1,20 @@
+Customer Support Incident Report
+
+This document describes a customer support case involving a delayed order, a missing tracking update, and a refund request. The customer says the package was expected to arrive on Tuesday, but the delivery status never changed after the shipping label was created. The customer contacted support twice and asked for a clear explanation of the delay, the current shipment location, and the next steps for resolution.
+
+The support team should review the order timeline, verify whether the package was handed to the carrier, and check if the tracking number was activated correctly. If the package is still in transit, the team should provide the most recent scan event and estimate a new delivery window. If the package is lost, the team should open a replacement request or issue a refund according to policy.
+
+Relevant details:
+- Order ID: ORD-48291
+- Tracking Number: TRK-905144
+- Customer Name: Priya Sharma
+- Issue Type: delayed delivery and refund request
+- Priority: high
+
+The customer mentioned that previous emails were not answered and that the delay is affecting an important event. The preferred resolution is either a replacement shipment with expedited delivery or a full refund if the item cannot be delivered quickly. The agent handling this case should keep the tone calm, acknowledge the inconvenience, and confirm the resolution in writing.
+
+Suggested response:
+We are sorry for the inconvenience caused by the delayed delivery. We are reviewing your order and shipment details now. If the package is still moving through the carrier network, we will share the latest tracking update and estimated delivery date. If the package cannot be located, we will arrange a replacement or a refund based on your preference and our policy.
+
+Customer notes:
+The customer is frustrated but willing to wait a short time for a clear update. The customer wants a specific answer, not a generic apology. The best response should mention the order, the shipping status, and the chosen resolution path.

@@ -1,0 +1,12 @@
+backend/.env
+backend/__pycache__/
+backend/.pytest_cache/
+backend/logs/
+backend/exports/
+backend/**/*.pyc
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.vite/
+.pytest_cache/
+*.pyc
